@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-newsreader);
+}
+
+@utility container {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-blue-600);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex h-9 items-center justify-center rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .button-primary {
+    @apply border-black bg-black text-white hover:bg-neutral-700;
+  }
+
+  .button-secondary {
+    @apply border-neutral-300 bg-white hover:border-black;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-md bg-neutral-100 motion-reduce:animate-none;
+  }
+}
